@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1E3A;
+  --color-deep-navy: #071325;
+  --color-gold: #D4AF37;
+  --color-gold-light: #EDC960;
+  --color-gold-dim: rgba(212, 175, 55, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #071325;
+  color: #f1f5f9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #071325; }
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(180deg, transparent, #D4AF37, transparent);
+  border-radius: 10px;
+}
+
+/* Gold glow utilities */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 40px rgba(212, 175, 55, 0.05);
+}
+
+.gold-glow-strong {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.1);
+}
+
+/* Text glow */
+.text-gold-glow {
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(11, 30, 58, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* Pulse animation */
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { opacity: 0.8; transform: scale(1.05); box-shadow: 0 0 20px 0 rgba(212, 175, 55, 0.2); }
+}
+.pulse-gold { animation: pulse-gold 3s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Refined transitions */
+.transition-luxury {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up   { animation: fadeInUp 0.65s ease forwards; }
+.delay-1 { animation-delay: 0.15s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.65s; }
+.delay-2 { animation-delay: 0.30s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.65s; }
+.delay-3 { animation-delay: 0.45s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.65s; }
+.delay-4 { animation-delay: 0.60s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeInUp; animation-duration: 0.65s; }
+
+/* Carousel no scrollbar */
+.carousel-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.carousel-scroll::-webkit-scrollbar { display: none; }
+
+/* Section divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.18), transparent);
+}
+
+/* Service card hover */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.07);
+}
+
+/* CTA tap effect */
+.cta-tap { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.cta-tap:active { transform: scale(0.97); }
+
+/* Ripple keyframe for RippleButton */
+@keyframes rippleExpand {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.7; }
+  to   { transform: translate(-50%, -50%) scale(28); opacity: 0; }
+}
