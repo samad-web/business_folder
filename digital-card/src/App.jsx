@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import './index.css'
 import GeometricBackground from './components/GeometricBackground'
+import SparklesCore from './components/SparklesCore'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -41,6 +42,18 @@ export default function App() {
     <div className="min-h-screen relative bg-deep-navy text-slate-100 overflow-x-hidden selection:bg-gold/30 selection:text-gold-light">
       {/* z-0: background layer */}
       <GeometricBackground />
+      {/* Global sparkles — fixed so they cover the full page on scroll */}
+      <div className="fixed inset-0 w-full h-full pointer-events-none z-0">
+        <SparklesCore
+          background="transparent"
+          minSize={0.4}
+          maxSize={1.4}
+          particleDensity={50}
+          className="w-full h-full"
+          particleColor="#D4AF37"
+          speed={1.2}
+        />
+      </div>
       {/* Navbar — hidden on mobile, visible md+ */}
       <Navbar />
       {/* z-10: all page content sits above background */}

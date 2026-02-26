@@ -6,9 +6,9 @@ import TiltCard from './TiltCard'
 const PROJECTS = [
   { name: 'Sheizen Wellness',  stack: 'React · Node.js · PostgreSQL · Gemini · tailwindcss · Vite',  outcome: 'Helped in managing wellness operations efficiently', link: 'https://sheizenwellness.com/' },
   { name: 'A1 Sivakasi Crackers',    stack: 'Vite · Node.js · React · n8n · Supabase',      outcome: 'Helped in Automating repetitive tasks and Simplified workflows',   link: 'https://a1sivakasicrackers.com/' },
-  { name: 'Al-Shifa Ayush',   stack: 'Vite · React · Redis · Node.js · Prisma · Supabase',   outcome: 'Reduced Dependency on the Admin and improved management',        link: 'https://alshifaayush.com/' },
+  { name: 'AlShifa Ayush',   stack: 'Vite · React · Redis · Node.js · Prisma · Supabase',   outcome: 'Reduced Dependency on the Admin and improved management',        link: 'https://alshifaayush.com/' },
   { name: 'Combo Dress',    stack: 'React · Node.js · PostgreSQL · Vite',   outcome: 'Reduced labour and improved efficiency', link: 'https://combodress.com/' },
-  { name: 'Fortune Innovate',  stack: 'Vite · React · Redis · Node.js · Prisma · Supabase Vite',       outcome: 'Built a Complete system from base to top with seamless integration',        link: 'https://www.fortuneinnovatives.com/' },
+  { name: 'Fortune Innovatives',  stack: 'Vite · React · Redis · Node.js · Prisma · Supabase Vite',       outcome: 'Built a Complete system from base to top with seamless integration',        link: 'https://www.fortuneinnovatives.com/' },
 ]
 
 const ease = [0.22, 1, 0.36, 1]
@@ -107,7 +107,7 @@ export default function Projects() {
               transition={{ duration: 0.8, ease, delay: 0.1 }}
               className="text-3xl sm:text-5xl font-extrabold text-white leading-tight"
             >
-              Recent <span className="text-gold">Ventures</span>
+              Recent <span className="text-gold text-gold-glow">Ventures</span>
             </motion.h2>
           </div>
           <motion.div
@@ -116,7 +116,7 @@ export default function Projects() {
             transition={{ delay: 0.5 }}
             className="text-slate-500 text-xs font-mono uppercase tracking-widest hidden md:block"
           >
-            [ Archive 2024-2026 ]
+            [ Archive 2026 ]
           </motion.div>
         </div>
 

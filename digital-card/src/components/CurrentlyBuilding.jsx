@@ -6,8 +6,8 @@ const ease = [0.22, 1, 0.36, 1]
 
 const ITEMS = [
   {
-    title: 'Landing Page Generator',
-    desc: 'A smart Landing Page Genarator that generates landing page based on the provided content.',
+    title: 'Landing Page Building Agent',
+    desc: 'A smart Landing Page Builder that generates landing page based on the provided content.',
     live: true,
   },
   {

@@ -40,7 +40,7 @@ export default function Hero() {
       >
         <motion.div variants={fadeUp} className="mb-4">
           <span className="px-4 py-1.5 rounded-full glass-panel text-gold border border-gold/30 text-[10px] tracking-widest font-bold uppercase shadow-[0_0_15px_rgba(212,175,55,0.1)]">
-            Product Architect & Founder
+            Founder of Sirah Digital
           </span>
         </motion.div>
 
