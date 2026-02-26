@@ -36,9 +36,9 @@ export default function Hero() {
         variants={stagger}
         initial="hidden"
         animate="show"
-        className="flex flex-col items-center z-10"
+        className="flex flex-col items-center z-10 -mt-12"
       >
-        <motion.div variants={fadeUp} className="mb-4">
+        <motion.div variants={fadeUp} className="mb-9">
           <span className="px-4 py-1.5 rounded-full glass-panel text-gold border border-gold/30 text-[10px] tracking-widest font-bold uppercase shadow-[0_0_15px_rgba(212,175,55,0.1)]">
             Founder of Sirah Digital
           </span>

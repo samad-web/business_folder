@@ -73,7 +73,7 @@ export const SparklesCore = ({
               },
               modes: {
                 push: {
-                  quantity: 4,
+                  quantity: 20,
                 },
                 repulse: {
                   distance: 200,

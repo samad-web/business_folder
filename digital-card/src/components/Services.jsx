@@ -16,16 +16,47 @@ const SERVICES = [
 
 const ease = [0.22, 1, 0.36, 1]
 
+// Smooth spring-like ease-out for the card sweep
+const cardEase = [0.16, 1, 0.3, 1]
+
+const gridVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.05,
+    },
+  },
+}
+
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 64,
+  },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.95,
+      ease: cardEase,
+    },
+  },
+}
+
 export default function Services() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const { ref: headerRef, inView: headerInView } = useInView({ triggerOnce: true, threshold: 0.2 })
+  const { ref: gridRef,   inView: gridInView   } = useInView({ triggerOnce: true, threshold: 0.05 })
 
   return (
     <section id="services" className="py-20 md:py-32 px-6 relative overflow-hidden">
-      <div ref={ref} className="max-w-4xl mx-auto relative z-10">
-        <div className="text-center mb-12 md:mb-16">
+      <div className="max-w-4xl mx-auto relative z-10">
+
+        {/* ── Section header ─────────────────────────────────────── */}
+        <div ref={headerRef} className="text-center mb-12 md:mb-16">
           <motion.p
-            initial={{ opacity: 0, tracking: '0.1em' }}
-            animate={inView ? { opacity: 1, tracking: '0.4em' } : {}}
+            initial={{ opacity: 0 }}
+            animate={headerInView ? { opacity: 1 } : {}}
             transition={{ duration: 1, ease }}
             className="text-[10px] uppercase text-gold font-bold mb-4"
           >
@@ -33,27 +64,33 @@ export default function Services() {
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease, delay: 0.1 }}
             className="text-3xl sm:text-5xl font-extrabold text-white mb-6"
           >
             Services <span className="text-gold">&amp;</span> Solutions
           </motion.h2>
-          <motion.div 
+          <motion.div
             initial={{ width: 0 }}
-            animate={inView ? { width: '80px' } : {}}
+            animate={headerInView ? { width: '80px' } : {}}
             transition={{ duration: 1, delay: 0.5 }}
             className="h-1 bg-gold mx-auto rounded-full"
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SERVICES.map(({ icon: Icon, title, desc }, i) => (
+        {/* ── Cards grid — staggered bottom-to-top sweep ──────────── */}
+        <motion.div
+          ref={gridRef}
+          variants={gridVariants}
+          initial="hidden"
+          animate={gridInView ? 'show' : 'hidden'}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          {SERVICES.map(({ icon: Icon, title, desc }) => (
             <motion.div
               key={title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, ease, delay: i * 0.1 + 0.3 }}
+              variants={cardVariants}
+              style={{ willChange: 'transform, opacity' }}
             >
               <TiltCard className="p-8 h-full group">
                 <div className="flex flex-col gap-6">
@@ -68,7 +105,8 @@ export default function Services() {
               </TiltCard>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
+
       </div>
     </section>
   )
