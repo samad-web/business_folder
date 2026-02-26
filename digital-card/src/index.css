@@ -28,7 +28,7 @@ body {
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: #071325; }
 ::-webkit-scrollbar-thumb { 
-  background: linear-gradient(180deg, transparent, #D4AF37, transparent);
+  background: #D4AF37;
   border-radius: 10px;
 }
 
@@ -91,7 +91,7 @@ body {
 /* Section divider */
 .divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212,175,55,0.18), transparent);
+  background: rgba(212, 175, 55, 0.1);
 }
 
 /* Service card hover */

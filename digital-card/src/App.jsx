@@ -41,7 +41,7 @@ export default function App() {
     <div className="min-h-screen relative bg-deep-navy text-slate-100 overflow-x-hidden selection:bg-gold/30 selection:text-gold-light">
       {/* z-0: background layer */}
       <GeometricBackground />
-      {/* z-50: sticky navbar */}
+      {/* Navbar — hidden on mobile, visible md+ */}
       <Navbar />
       {/* z-10: all page content sits above background */}
       <div className="relative z-10">

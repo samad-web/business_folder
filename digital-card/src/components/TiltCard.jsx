@@ -57,15 +57,6 @@ export default function TiltCard({ children, className = '', style = {} }) {
       }}
       className={`glass-panel rounded-3xl overflow-hidden transition-luxury ${hovered ? 'gold-glow' : ''} ${className}`}
     >
-      {/* Spotlight Effect */}
-      <div 
-        className="absolute inset-0 pointer-events-none transition-opacity duration-500"
-        style={{
-          opacity: hovered ? 1 : 0,
-          background: `radial-gradient(400px circle at ${spotlight.x}px ${spotlight.y}px, rgba(212,175,55,0.08), transparent 80%)`
-        }}
-      />
-      
       {/* Shimmer Border */}
       <div 
         className="absolute inset-0 border border-gold/10 rounded-3xl pointer-events-none group-hover:border-gold/30 transition-luxury" 

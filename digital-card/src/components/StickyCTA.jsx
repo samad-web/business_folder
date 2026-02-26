@@ -28,35 +28,14 @@ function InstagramIcon() {
   )
 }
 
-/*
-  Pulse glow keyframes:
-  Every ~6s: briefly intensifies the gold glow on the primary CTA,
-  then returns to resting state. Calm, subtle, not distracting.
-*/
-const pulseGlow = {
-  animate: {
-    boxShadow: [
-      '0 0 16px rgba(212,175,55,0.28)',
-      '0 0 32px rgba(212,175,55,0.58)',
-      '0 0 16px rgba(212,175,55,0.28)',
-    ],
-  },
-  transition: {
-    duration: 1.4,
-    repeat: Infinity,
-    repeatDelay: 5,
-    ease: 'easeInOut',
-  },
-}
-
 export default function StickyCTA() {
   const handleSaveContact = () => {
-    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Alex Monroe\nORG:Full-Stack Engineer\nTEL:+1-555-000-0000\nEMAIL:alex@monroe.dev\nURL:https://monroe.dev\nEND:VCARD`
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Mohamed Riyaz\nORG:Sirah Digital\nTEL:+919789961631\nEMAIL:riyazlivechat@gmail.com\nURL:https://sirahdigital.in/\nEND:VCARD`
     const blob = new Blob([vcard], { type: 'text/vcard' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'alex-monroe.vcf'
+    a.download = 'mohamed-riyaz.vcf'
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -105,9 +84,8 @@ export default function StickyCTA() {
         {/* Save Contact – primary with periodic pulse glow */}
         <motion.button
           onClick={handleSaveContact}
-          {...pulseGlow}
           whileTap={{ scale: 0.96 }}
-          className="flex-1 flex items-center justify-center gap-2 bg-gold text-deep-navy font-bold py-3.5 rounded-2xl text-sm shadow-lg shadow-gold/20"
+          className="flex-1 flex items-center justify-center gap-2 bg-gold text-deep-navy font-bold py-3.5 rounded-2xl text-sm shadow-[0_0_16px_rgba(212,175,55,0.28)]"
         >
           <Download size={15} strokeWidth={2.5} />
           Save Contact

@@ -27,14 +27,6 @@ export default function Metrics() {
               className="flex flex-col items-center group"
             >
               <div className="relative mb-6">
-                {/* Decorative gold ring */}
-                <motion.div 
-                  initial={{ rotate: 0 }}
-                  animate={inView ? { rotate: 360 } : {}}
-                  transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                  className="absolute -inset-4 border border-gold/10 rounded-full group-hover:border-gold/30 transition-luxury"
-                />
-                
                 <div className="text-4xl md:text-6xl font-black text-white group-hover:text-gold transition-luxury relative z-10">
                   {inView ? (
                     <CountUp end={end} duration={2.5} separator="," decimals={0} />

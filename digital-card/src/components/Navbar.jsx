@@ -53,7 +53,7 @@ export default function Navbar() {
   }
 
   return (
-    <div className="fixed top-6 left-0 right-0 z-50 px-6 flex justify-center">
+    <div className="hidden md:flex fixed top-6 left-0 right-0 z-50 px-6 justify-center">
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}

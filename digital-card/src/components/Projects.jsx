@@ -76,8 +76,6 @@ function ProjectRow({ name, stack, outcome, link, index, inView }) {
                 className="w-16 h-16 rounded-full border border-gold/30 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-deep-navy transition-luxury shadow-[0_0_20px_rgba(212,175,55,0.1)] group-hover:shadow-[0_0_30px_rgba(212,175,55,0.3)] relative"
               >
                 <ArrowUpRight size={28} strokeWidth={1.5} className="group-hover:rotate-45 transition-transform duration-500" />
-                {/* Subtle spinning decorative ring */}
-                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-gold/20 group-hover:border-t-deep-navy/40 animate-spin-slow opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.div>
             </div>
           </div>

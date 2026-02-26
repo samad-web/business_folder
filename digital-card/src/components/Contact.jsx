@@ -27,9 +27,6 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-24 md:py-40 px-6 relative overflow-hidden">
-      {/* Background glow for contact */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 blur-[120px] rounded-full -z-10" />
-
       <div ref={ref} className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -71,7 +68,7 @@ export default function Contact() {
           className="flex flex-col items-center gap-12"
         >
           <div className="w-full max-w-md">
-            <RippleButton variant="primary" href="mailto:alex@monroe.dev" className="py-6 text-base tracking-[0.2em]">
+            <RippleButton variant="primary" href="mailto:riyazlivechat@gmail.com" className="py-6 text-base tracking-[0.2em]">
               <Mail size={24} strokeWidth={1.5} className="mr-3" />
               Secure Connection
             </RippleButton>

@@ -17,12 +17,12 @@ const fadeUp = {
 
 export default function Hero() {
   const handleSaveContact = () => {
-    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Alex Monroe\nORG:Full-Stack Engineer\nTEL:+1-555-000-0000\nEMAIL:alex@monroe.dev\nURL:https://monroe.dev\nEND:VCARD`
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Mohamed Riyaz\nORG:Sirah Digital\nTEL:+919789961631\nEMAIL:riyazlivechat@gmail.com\nURL:https://sirahdigital.in/\nEND:VCARD`
     const blob = new Blob([vcard], { type: 'text/vcard' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'alex-monroe.vcf'
+    a.download = 'mohamed-riyaz.vcf'
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -58,9 +58,6 @@ export default function Hero() {
             </div>
           </motion.div>
           <span className="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 rounded-full border-4 border-deep-navy shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
-          
-          {/* Subtle orb glow behind */}
-          <div className="absolute -inset-4 rounded-full bg-gold/5 blur-2xl -z-10 group-hover:bg-gold/10 transition-luxury" />
         </motion.div>
 
         {/* Name with text glow */}
@@ -93,9 +90,8 @@ export default function Hero() {
 
         {/* Hero Bottom - Scroll hint */}
         <motion.div variants={fadeUp} className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
-          {/* <span className="tracking-[0.4em] uppercase text-slate-500 text-[9px] font-bold">Deploying Knowledge</span> */}
           <motion.div
-            className="w-px h-12 bg-gradient-to-b from-transparent via-gold/50 to-transparent mx-auto"
+            className="w-px h-12 bg-gold/30 mx-auto"
             animate={{ 
               scaleY: [0, 1, 0],
               y: [0, 5, 0],
